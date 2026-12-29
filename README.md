@@ -4,6 +4,10 @@
 
 **Tell Claude what you need to buy. Your vendors send sealed prices. You decide.**
 
+### [Open the live app](https://threequotes-roan.vercel.app)
+
+Press **Open the demo account** on the [sign-in page](https://threequotes-roan.vercel.app/login). No sign-up needed.
+
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvijayshreepathak%2Fthreequotes&project-name=threequotes&repository-name=threequotes&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%5D)
 
 [The flow](#how-a-request-moves) &nbsp;|&nbsp; [See it work](#see-it-work) &nbsp;|&nbsp; [Connect Claude](#connect-claude) &nbsp;|&nbsp; [Run it](#run-it) &nbsp;|&nbsp; [How it works](#how-it-works) &nbsp;|&nbsp; [Decisions](#decisions-worth-knowing)
@@ -101,19 +105,24 @@ Claude can recommend a winner, but a person makes the award. Paying more than th
 
 ### Try it on the landing page
 
-The first screen is playable. Pick something to buy and break the seals.
+The [first screen](https://threequotes-roan.vercel.app) is playable. Pick something to buy and break the seals.
 
 ![Choosing chairs and desks, then breaking the seals on three quotes](docs/play.gif)
 
 ## Connect Claude
 
 1. In Claude, open Settings, then Connectors, then **Add custom connector**.
-2. Paste the app's address with `/mcp` at the end.
+2. Paste this address:
+
+   ```text
+   https://threequotes-roan.vercel.app/mcp
+   ```
+
 3. Press Connect, sign in and press Allow.
 
 The demo account is `demo@threequotes.app` with the password `three-quotes-please`. It only holds made-up vendors, and it can be reset at any time.
 
-Then paste this into Claude, with the app open beside it:
+Then paste this into Claude, with [your requests page](https://threequotes-roan.vercel.app/app) open beside it:
 
 ```text
 Set up a request in Threequotes: 30 office chairs with lumbar support and 10 height-adjustable
@@ -189,7 +198,7 @@ The browser tests cover the awkward moments too: a vendor still typing when bidd
 To check a deployed copy the way Claude connects to it:
 
 ```bash
-node scripts/check-mcp.mjs https://your-app.example
+node scripts/check-mcp.mjs https://threequotes-roan.vercel.app
 ```
 </details>
 
